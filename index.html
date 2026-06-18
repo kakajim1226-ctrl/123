@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登入系統 - 法律教育平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', '微軟正黑體', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .info-section {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .emoji {
+            font-size: 24px;
+            margin-right: 15px;
+            min-width: 30px;
+        }
+
+        .info-text {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .info-text strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .error-message {
+            color: #d32f2f;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            color: #388e3c;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>登入系統</h1>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">登入名稱</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                    placeholder="請輸入你的登入名稱" 
+                    required
+                >
+                <div class="error-message" id="usernameError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">密碼</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    placeholder="請輸入密碼" 
+                    required
+                >
+                <div class="error-message" id="passwordError"></div>
+            </div>
+
+            <button type="submit">登入</button>
+            <div class="success-message" id="successMessage"></div>
+        </form>
+
+        <div class="info-section">
+            <div class="info-item">
+                <div class="emoji">🌱</div>
+                <div class="info-text">
+                    <strong>《憲法》是全國的「法律根基」</strong>
+                    就像大樹的樹根，給予香港最深厚的滋養。
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="emoji">📜</div>
+                <div class="info-text">
+                    <strong>《基本法》是憲法媽媽「特別授權」給香港的守護盾牌</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // 清除錯誤訊息
+            document.getElementById('usernameError').style.display = 'none';
+            document.getElementById('passwordError').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value;
+
+            let hasError = false;
+
+            // 驗證登入名稱
+            if (!username) {
+                showError('usernameError', '請輸入登入名稱');
+                hasError = true;
+            } else if (username.length < 3) {
+                showError('usernameError', '登入名稱至少需要 3 個字符');
+                hasError = true;
+            }
+
+            // 驗證密碼
+            if (!password) {
+                showError('passwordError', '請輸入密碼');
+                hasError = true;
+            } else if (password.length < 6) {
+                showError('passwordError', '密碼至少需要 6 個字符');
+                hasError = true;
+            }
+
+            // 如果驗證成功
+            if (!hasError) {
+                document.getElementById('successMessage').textContent = 
+                    `歡迎，${username}！登入成功。`;
+                document.getElementById('successMessage').style.display = 'block';
+                
+                // 3 秒後清除表單
+                setTimeout(function() {
+                    loginForm.reset();
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 3000);
+            }
+        });
+
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
